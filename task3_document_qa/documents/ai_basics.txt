@@ -1,0 +1,15 @@
+Artificial Intelligence – Basic Introduction
+
+Artificial Intelligence (AI) is a branch of computer science that focuses on creating machines that can perform tasks requiring human intelligence.
+
+Machine Learning (ML) is a subset of Artificial Intelligence. It allows computers to learn patterns from data and make predictions without being explicitly programmed for every task.
+
+Deep Learning is a subset of Machine Learning that uses neural networks with multiple layers to learn complex patterns.
+
+Natural Language Processing (NLP) helps computers understand, process, and generate human language.
+
+Computer Vision enables computers to analyze and understand images and videos.
+
+Applications of AI include healthcare, education, banking, transportation, agriculture, and customer service.
+
+Python is a popular programming language used in AI and Machine Learning because it has libraries such as NumPy, Pandas, Scikit-learn, and TensorFlow.
