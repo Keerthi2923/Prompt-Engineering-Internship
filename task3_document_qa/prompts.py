@@ -1,71 +1,65 @@
 
-def prompt_variation_1(document, question):
+def prompt_variation_1(question, relevant_chunks):
+    context = "\n\n".join(relevant_chunks)
+
     return f"""
 You are a document question-answering assistant.
 
-Answer the user's question using only the information
-available in the document.
+Answer the question using only the information in the provided document sections.
+Do not use outside knowledge or make up information.
+If the answer is unavailable, respond with exactly:
+Not found in document.
 
-Document:
-{document}
+Document sections:
+{context}
 
-Question:
-{question}
-
-Instructions:
-- Use only the given document.
-- Do not invent or assume information.
-- If the answer is unavailable, say:
-  "The document does not contain this information."
-- Give clear and simple answers.
+Question: {question}
 
 Answer:
 """
 
 
-def prompt_variation_2(document, question):
+def prompt_variation_2(question, relevant_chunks):
+    context = "\n\n".join(relevant_chunks)
+
     return f"""
-Act as a careful document analysis assistant.
-
-Read the document and answer the question based
-strictly on its content.
-
-Document:
-{document}
-
-Question:
-{question}
+Read the document sections carefully and answer the user's question.
 
 Rules:
-- Provide an accurate and relevant answer.
-- Do not use outside knowledge.
-- Do not create unsupported facts.
-- If the document does not provide the answer,
-  clearly mention that.
+1. Use only the provided document sections.
+2. Give a clear and simple answer.
+3. Do not assume or invent missing information.
+4. If the information is not available, say:
+Not found in document.
+
+Document sections:
+{context}
+
+User question: {question}
 
 Answer:
 """
 
 
-def prompt_variation_3(document, question):
+def prompt_variation_3(question, relevant_chunks):
+    context = "\n\n".join(relevant_chunks)
+
     return f"""
-You are an AI research assistant.
+You are a careful document analysis assistant.
 
-Analyze the following document and respond to
-the user's question.
-
-Document:
-{document}
-
-Question:
-{question}
+Find the answer to the question from the given document sections.
 
 Requirements:
-1. Identify the relevant information.
-2. Answer in simple English.
-3. Keep the response concise.
-4. Use only document evidence.
-5. Mention when the information is missing.
+- Keep the answer relevant to the question.
+- Use only the supplied information.
+- Do not add external facts.
+- If the document does not contain the answer, respond:
+Not found in document.
 
-Answer:
+Document sections:
+{context}
+
+Question: {question}
+
+Final answer:
 """
