@@ -1,14 +1,15 @@
+
 import os
 import logging
 from pathlib import Path
+
 import pandas as pd
 from dotenv import load_dotenv
 from groq import Groq
 
 from prompts import (
-    prompt_variation_1,
-    prompt_variation_2,
-    prompt_variation_3
+    direct_answer_prompt,
+    structured_analysis_prompt
 )
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -125,28 +126,69 @@ def generate_response(prompt):
     return response.choices[0].message.content.strip()
 
 
-def analyze_business(data_summary, question):
-    prompts = [
-        prompt_variation_1,
-        prompt_variation_2,
-        prompt_variation_3
+def assess_structure(response):
+    headings = [
+        "hypotheses",
+        "data needed",
+        "recommended next steps"
     ]
 
-    answers = []
+    response_lower = response.lower()
 
-    for index, prompt_function in enumerate(prompts, start=1):
-        prompt = prompt_function(data_summary, question)
-        answer = generate_response(prompt)
+    score = sum(
+        1 for heading in headings
+        if heading in response_lower
+    )
 
-        answers.append(answer)
+    return score
 
-        logging.info(
-            "Prompt Variation %s completed for question: %s",
-            index,
-            question
-        )
 
-    return answers
+def analyze_scenario(scenario, data_summary=""):
+    direct_prompt = direct_answer_prompt(
+        scenario,
+        data_summary
+    )
+
+    structured_prompt = structured_analysis_prompt(
+        scenario,
+        data_summary
+    )
+
+    print("\nGenerating direct analysis...")
+    direct_answer = generate_response(direct_prompt)
+
+    print("\nGenerating structured analysis...")
+    structured_answer = generate_response(structured_prompt)
+
+    direct_score = assess_structure(direct_answer)
+    structured_score = assess_structure(structured_answer)
+
+    print("\n========== DIRECT ANSWER ==========")
+    print(direct_answer)
+
+    print("\n========== STRUCTURED ANALYSIS ==========")
+    print(structured_answer)
+
+    print("\n========== PROMPT COMPARISON ==========")
+    print(f"Direct answer structure coverage: {direct_score}/3")
+    print(f"Structured analysis coverage: {structured_score}/3")
+
+    if structured_score > direct_score:
+        print("Structured prompting covered more required sections.")
+    elif direct_score > structured_score:
+        print("Direct prompting covered more required sections.")
+    else:
+        print("Both approaches covered the same number of required sections.")
+
+    logging.info(
+        "Scenario: %s | Direct coverage: %s/3 | Structured coverage: %s/3",
+        scenario,
+        direct_score,
+        structured_score
+    )
+
+    logging.info("Direct answer:\n%s", direct_answer)
+    logging.info("Structured analysis:\n%s", structured_answer)
 
 
 def main():
@@ -158,31 +200,65 @@ def main():
         print(data_summary)
 
         while True:
-            question = input(
-                "\nAsk a business question (or type 'exit'): "
-            ).strip()
+            print("\n========== BUSINESS SCENARIOS ==========")
+            print("1. Sales Drop")
+            print("2. Customer Churn Spike")
+            print("3. Support Ticket Surge")
+            print("4. Custom Business Scenario")
+            print("5. Exit")
 
-            if question.lower() == "exit":
+            choice = input("\nEnter your choice: ").strip()
+
+            if choice == "1":
+                scenario = (
+                    "A business is experiencing a drop in sales. "
+                    "Investigate possible causes and suggest "
+                    "what information is needed. The available "
+                    "CSV contains sample sales records, but does "
+                    "not establish a historical sales decline."
+                )
+
+                analyze_scenario(scenario, data_summary)
+
+            elif choice == "2":
+                scenario = (
+                    "A business has noticed a sudden increase "
+                    "in customer churn. Identify possible causes, "
+                    "the data needed to investigate them, and "
+                    "recommended next steps. No customer churn "
+                    "dataset is currently available."
+                )
+
+                analyze_scenario(scenario)
+
+            elif choice == "3":
+                scenario = (
+                    "A business is experiencing a sudden increase "
+                    "in customer support tickets. Identify possible "
+                    "causes, the data needed to investigate them, "
+                    "and recommended next steps. No support ticket "
+                    "dataset is currently available."
+                )
+
+                analyze_scenario(scenario)
+
+            elif choice == "4":
+                scenario = input(
+                    "\nEnter your business problem: "
+                ).strip()
+
+                if not scenario:
+                    print("Please enter a business problem.")
+                    continue
+
+                analyze_scenario(scenario)
+
+            elif choice == "5":
                 print("Business analysis session ended.")
                 break
 
-            if not question:
-                print("Please enter a question.")
-                continue
-
-            try:
-                answers = analyze_business(
-                    data_summary,
-                    question
-                )
-
-                for index, answer in enumerate(answers, start=1):
-                    print(f"\n--- Prompt Variation {index} ---")
-                    print(answer)
-
-            except Exception as error:
-                logging.exception("Business analysis failed.")
-                print("Error generating analysis:", error)
+            else:
+                print("Invalid choice. Please select 1 to 5.")
 
     except Exception as error:
         logging.exception("Application error.")

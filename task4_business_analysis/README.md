@@ -1,55 +1,108 @@
-# Task 4 – Business Analysis Assistant
+# Task 4 - Business Analysis Using Prompt Engineering
 
-## Project Description
-The Business Analysis Assistant is a Python-based application that analyzes sales data and generates business insights using the Groq API.
+## Project Overview
 
-It uses Pandas to calculate sales metrics and AI prompt variations to answer business-related questions.
+This project uses Prompt Engineering and Generative AI to analyze business problems, identify possible causes, determine the data required for investigation, and recommend practical next steps.
+
+It uses Python, Pandas, and the Groq API to generate business insights.
 
 ## Features
-- Reads sales data from CSV files.
+
+- Loads and analyzes sales data from a CSV file.
 - Calculates total revenue and quantity sold.
-- Analyzes product-wise sales.
-- Analyzes region-wise sales.
-- Analyzes category-wise revenue.
-- Uses three different prompt variations.
-- Generates AI-based business insights.
-- Handles invalid data and errors.
-- Maintains application logs.
+- Generates revenue summaries by product, region, and category.
+- Supports multiple business scenarios.
+- Compares direct-answer prompting with structured prompting.
+- Identifies possible business problems and hypotheses.
+- Lists the data needed for investigation.
+- Recommends practical next steps.
+- Logs generated responses and comparison results.
+- Handles missing data and application errors.
+
+## Supported Business Scenarios
+
+1. Sales Drop
+2. Customer Churn Spike
+3. Support Ticket Surge
+4. Custom Business Scenario
+
+## Prompt Engineering Approaches
+
+### 1. Direct Answer Prompting
+
+Generates a direct business analysis with possible causes, required information, and recommended actions.
+
+### 2. Structured Analysis Prompting
+
+Organizes the analysis into three sections:
+
+- Hypotheses
+- Data Needed
+- Recommended Next Steps
+
+## Prompt Comparison
+
+Both prompting approaches are tested using the same business scenario.
+
+The application compares their coverage of the three required sections and displays a structure coverage score out of 3.
 
 ## Technologies Used
+
 - Python
 - Pandas
 - Groq API
-- Python-dotenv
+- Large Language Model (LLM)
 - CSV
-- Logging
+- Python Logging
 
 ## Project Structure
+
 ```text
 task4_business_analysis/
-├── main.py
-├── prompts.py
-├── README.md
+│
 ├── data/
 │   └── sales_data.csv
-└── logs/
+│
+├── logs/
+│
+├── main.py
+├── prompts.py
+└── README.md
 ```
 
 ## How to Run
+
 1. Install the required packages:
-   `pip install groq python-dotenv pandas`
 
-2. Configure the Groq API key in the root `.env` file.
+```bash
+pip install -r requirements.txt
+```
 
-3. Add sales data to the `data` folder.
+2. Add the Groq API key to the root `.env` file:
 
-4. Run:
-   `python task4_business_analysis/main.py`
+```text
+GROQ_API_KEY=your_api_key
+```
 
-5. Enter business questions to receive AI-generated insights.
+3. Run the application from the project root:
+
+```bash
+python task4_business_analysis/main.py
+```
+
+4. Select a business scenario from the menu and view the generated analysis.
 
 ## Output
-The application displays sales summaries and answers using three prompt variations.
 
-## Note
-The application uses sample sales data for demonstration. Business recommendations are AI-generated suggestions based on the available data and should be independently verified.
+The application displays:
+
+- Business data summary
+- Direct answer analysis
+- Structured business analysis
+- Prompt comparison scores
+
+Generated responses and comparison results are recorded in the logs folder.
+
+## Conclusion
+
+This project demonstrates how different prompting techniques can support structured business problem analysis. It helps identify possible causes, determine missing information, and recommend practical next steps using Generative AI.
