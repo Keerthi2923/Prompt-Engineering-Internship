@@ -6,3 +6,4 @@ __pycache__/
 logs/
 task2_resume_screener/output/
 task3_document_qa/logs/
+task4_business_analysis/logs/

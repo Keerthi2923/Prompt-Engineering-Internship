@@ -1,0 +1,11 @@
+Date,Product,Category,Quantity,Unit_Price,Region
+2026-01-05,Laptop,Electronics,5,50000,South
+2026-01-08,Mouse,Accessories,20,500,North
+2026-01-12,Keyboard,Accessories,15,1200,South
+2026-01-15,Monitor,Electronics,8,12000,West
+2026-01-20,Laptop,Electronics,3,50000,East
+2026-01-25,Mouse,Accessories,25,500,South
+2026-02-02,Keyboard,Accessories,10,1200,North
+2026-02-07,Monitor,Electronics,6,12000,South
+2026-02-12,Laptop,Electronics,4,50000,West
+2026-02-18,Mouse,Accessories,30,500,East
