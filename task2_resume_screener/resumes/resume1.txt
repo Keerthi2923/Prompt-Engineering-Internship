@@ -1,0 +1,20 @@
+Name: Arun Kumar
+
+Education:
+B.Tech Information Technology
+ABC College of Engineering
+Graduation Year: 2025
+
+Technical Skills:
+Python, Java, SQL, HTML, CSS, Machine Learning
+
+Experience:
+Completed a 6-month internship in Python development.
+Worked on a student management system using Python and SQL.
+
+Projects:
+1. Student Management System
+2. Machine Learning Based Prediction System
+
+Certifications:
+Python Programming Certification

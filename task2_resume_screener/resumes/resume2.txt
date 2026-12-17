@@ -1,0 +1,19 @@
+Name: Priya Sharma
+
+Education:
+B.Sc Computer Science
+XYZ College
+Graduation Year: 2025
+
+Technical Skills:
+Python, JavaScript, HTML, CSS, Data Analysis, Excel
+
+Experience:
+Completed a 3-month internship in Data Analysis.
+
+Projects:
+1. Sales Data Analysis
+2. Student Performance Dashboard
+
+Certifications:
+Data Analytics Certification

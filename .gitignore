@@ -4,3 +4,4 @@
 __pycache__/
 *.pyc
 logs/
+task2_resume_screener/output/
